@@ -1,10 +1,10 @@
 # v-monaco
 
-适用于 Vue 2 的 Monaco Editor 组件。通过 `v-model` 同步编辑器内容，并按需配置语言、主题、尺寸和 Monaco 编辑器选项。
+A Monaco Editor component for Vue 2. Bind editor content with `v-model` and configure the language, theme, dimensions, and Monaco editor options.
 
-## 快速开始
+## Quick start
 
-使用 Node.js 24 运行本仓库的示例。服务启动后，打开终端显示的本地地址。
+Use Node.js 24 to run the example. Open the local URL shown in the terminal after the development server starts.
 
 ```sh
 git clone https://github.com/p0page/v-monaco.git
@@ -13,11 +13,11 @@ npm ci
 npm run serve
 ```
 
-完整示例见 [`example/App.vue`](./example/App.vue)。Monaco Worker 的配置见 [`example/main.js`](./example/main.js)。
+See the complete example in [`example/App.vue`](./example/App.vue) and the Monaco worker setup in [`example/main.js`](./example/main.js).
 
-## 组件用法
+## Usage
 
-在本仓库的 `example/` 目录中，可以从 `../src` 导入组件。
+In the repository's `example/` directory, import the component from `../src`.
 
 ```vue
 <template>
@@ -36,31 +36,31 @@ export default {
 </script>
 ```
 
-已发布的 npm 版本可用 `npm install v-monaco` 安装。本文的本地示例和构建命令适用于当前仓库源码。[npm 发行页](https://www.npmjs.com/package/v-monaco)
+Run `npm install v-monaco` to install the published package. The local example and build commands in this README use the current repository source. [View on npm](https://www.npmjs.com/package/v-monaco)
 
 ## API
 
-| 属性 | 默认值 | 用途 |
+| Prop | Default | Purpose |
 | --- | --- | --- |
-| `value` | 必填 | 编辑器文本，通常通过 `v-model` 传入。 |
-| `width`、`height` | `100%` | 接受 CSS 尺寸字符串或像素数值。 |
-| `language` | `javascript` | 编辑器模型使用的语言。 |
-| `theme` | `vs-dark` | Monaco 主题。 |
-| `options` | `{}` | 传给 Monaco 的编辑器选项。 |
-| `auto-focus` | `false` | 组件挂载后自动聚焦。 |
+| `value` | Required | Editor text, usually supplied through `v-model`. |
+| `width`, `height` | `100%` | CSS dimension strings or numbers in pixels. |
+| `language` | `javascript` | Language used by the editor model. |
+| `theme` | `vs-dark` | Monaco theme. |
+| `options` | `{}` | Options passed to the Monaco editor. |
+| `auto-focus` | `false` | Focus the editor after the component mounts. |
 
-编辑器内容变化时触发 `input(value, event)`，分别传出当前文本和 Monaco 的变更事件。通过组件 `ref` 可以调用 `getEditor()` 获取 Monaco 实例、`focus()` 聚焦或 `handleResize()` 重新布局。
+When the editor text changes, the component emits `input(value, event)` with the current text and Monaco's change event. Use a component `ref` to call `getEditor()` for the Monaco instance, `focus()` to focus the editor, or `handleResize()` to recalculate its layout.
 
-## 构建与检查
+## Build and lint
 
-| 命令 | 用途 |
+| Command | Purpose |
 | --- | --- |
-| `npm run build` | 将 CommonJS 和 UMD 库文件输出到 `dist/`。 |
-| `npm run build:example` | 将示例网页输出到 `dist/`。 |
-| `npm run lint` | 检查源码。 |
+| `npm run build` | Write the CommonJS and UMD library files to `dist/`. |
+| `npm run build:example` | Write the example site to `dist/`. |
+| `npm run lint` | Lint the source files. |
 
-两条构建命令共用 `dist/`，后执行的构建会替换前一份产物。
+Both builds use `dist/`. Each build replaces the previous output in that directory.
 
-## 许可证
+## License
 
 [MIT](./LICENSE)
